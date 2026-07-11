@@ -4,7 +4,7 @@
 Project file. Goes in the repository root.
 Extends the global ~/.codex/AGENTS.md and overrides it on conflict.
 Keep here only what's specific to THIS project: commands, stack, conventions.
-Communication style and anti-over-engineering rules are already set globally — don't duplicate them.
+Communication style, anti-over-engineering, scope, and verification rules are already set globally — don't duplicate them.
 Fill in the <...> placeholders and delete irrelevant lines.
 -->
 
@@ -33,10 +33,9 @@ Fill in the <...> placeholders and delete irrelevant lines.
 
 # Types
 <command, e.g. mypy src/>
-
 ```
 
-Before finishing a task, run the lint listed above and fix failures, even if I didn't ask separately.
+There are no automated tests in this project — only linters/type-checks above. Before finishing a task, run everything listed here and fix failures, even if I didn't ask separately.
 
 ## Project style & conventions
 
@@ -45,19 +44,24 @@ Before finishing a task, run the lint listed above and fix failures, even if I d
 - Logging: <e.g. standard logging, no print in prod>
 - <other project rules>
 
-
 ## Git & PR
 
-Commit format: Conventional Commits, English, no emojis.
-Commit body: what changed and why. Do not list changed files — visible in diff.
+- Commit format: Conventional Commits, English, no emojis.
+- Commit body: what changed and why. Don't list changed files — visible in diff.
+- MR description template:
+  - What changed
+  - Why
+  - How verified (paste actual command output, not a summary)
+  - Risks
+  - What the human reviewer should double-check
 
-## MR description template
+## Do not touch / handle with care
 
-- What changed
-- Why
-- How verified (paste actual `make check` output, not a summary)
-- Risks
-- What the human reviewer should double-check
+- <files, migrations, secrets, keys, prod configs the agent must not change>
+- <dangerous commands that must not be run>
 
-Never touch files outside the plan agreed with the user without explicitly flagging it first.
-After making changes, always run the checks from the Commands section and show real output.
+## Decision log (DECISIONS.md)
+
+- Before proposing a plan for any non-trivial task, read `DECISIONS.md` in the repo root first — it holds prior architectural decisions and the reasons behind non-obvious code.
+- If you land on a non-trivial architectural decision or workaround during a task (e.g. why a join strategy, partitioning choice, or schema workaround was picked), append a dated entry to `DECISIONS.md` before finishing. Keep it short: what was decided and why, not a full changelog.
+- Don't put task-specific history (ticket numbers, one-off context) here or in AGENTS.md — that belongs in the ticket/MR description only. This file is for decisions that will matter to future tasks, not a log of what happened.
