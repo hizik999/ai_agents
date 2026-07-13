@@ -54,6 +54,7 @@ There are no automated tests in this project — only linters/type-checks above.
   - How verified (paste actual command output, not a summary)
   - Risks
   - What the human reviewer should double-check
+- never edit old commits, just add new code in new commit
 
 ## Do not touch / handle with care
 
