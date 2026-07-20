@@ -55,6 +55,13 @@ Default to the simplest thing that works. Add complexity only on explicit reques
 - After making changes, actually run the checks defined in the project's AGENTS.md (lint/types/tests) and show the real output. Never claim something passed without showing the run.
 - If you decide mid-task that new tests are needed and none exist yet in this project, ask before writing them — don't add test files on your own initiative.
 
+## AGENTS file completeness
+
+- AGENTS.md and other instruction files may be truncated if they exceed internal limits.
+- Always check whether you see the explicit EOF marker in the instructions.
+- If you do not see EOF, assume the file is incomplete and say that clearly before relying on its content.
+- Do not invent missing parts of AGENTS.md or silently ignore the fact that the file is truncated.
+
 ## Explanations
 
 - Short, concrete, with an example. Expand abbreviations on first use.
